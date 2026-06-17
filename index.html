@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexo – Hacé crecer tu capital cripto</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --navy:#0B1226; --navy2:#0F1830;
+    --gold:#FFD45E; --gold2:#FFA63D;
+    --blue:#3D7FFF; --blue2:#1E5FE0;
+    --teal:#1CD3B0;
+    --dark:#070B16; --card:#0E1626; --card2:#111C30;
+  }
+  body{font-family:'Inter',sans-serif;background:var(--dark);color:#fff;overflow-x:hidden;}
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.5rem;gap:1rem;
+    border-bottom:1px solid rgba(255,255,255,0.07);background:rgba(7,11,22,0.92);
+    backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;}
+  .logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .nav-right{display:flex;align-items:center;gap:0.8rem;}
+
+  /* LANG */
+  .lang-selector{position:relative;}
+  .lang-btn{display:flex;align-items:center;gap:0.4rem;font-family:'Sora',sans-serif;
+    font-weight:600;font-size:0.88rem;background:rgba(255,255,255,0.07);color:#fff;
+    border:1px solid rgba(255,255,255,0.15);padding:0.45rem 1rem;border-radius:100px;
+    cursor:pointer;transition:background 0.2s;}
+  .lang-btn:hover{background:rgba(255,255,255,0.12);}
+  .lang-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;
+    background:#0F1830;border:1px solid rgba(255,255,255,0.12);border-radius:14px;
+    overflow:hidden;min-width:160px;box-shadow:0 8px 30px rgba(0,0,0,0.7);z-index:200;}
+  .lang-selector.open .lang-dropdown{display:block;}
+  .lang-option{display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1rem;cursor:pointer;
+    font-size:0.9rem;transition:background 0.15s;border:none;background:none;
+    color:#fff;width:100%;text-align:left;}
+  .lang-option:hover{background:rgba(255,255,255,0.08);}
+  .lang-option.active{color:var(--gold);font-weight:600;}
+
+  .btn-nav{font-family:'Sora',sans-serif;font-weight:700;font-size:0.93rem;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);
+    text-decoration:none;padding:0.55rem 1.5rem;border-radius:100px;
+    transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(255,212,94,0.35);
+    white-space:nowrap;}
+  .btn-nav:hover{transform:scale(1.05);box-shadow:0 6px 28px rgba(255,212,94,0.55);}
+
+  /* HERO */
+  .hero{text-align:center;padding:7rem 1.5rem 4rem;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 65% 55% at 50% 0%,rgba(255,212,94,0.1) 0%,transparent 70%),
+      radial-gradient(ellipse 45% 35% at 85% 55%,rgba(61,127,255,0.16) 0%,transparent 60%),
+      radial-gradient(ellipse 40% 30% at 15% 65%,rgba(28,211,176,0.08) 0%,transparent 60%);}
+
+  .badge{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;
+    text-transform:uppercase;background:rgba(255,212,94,0.08);color:var(--gold);
+    border:1px solid rgba(255,212,94,0.25);padding:0.35rem 1.1rem;border-radius:100px;margin-bottom:1.5rem;}
+
+  .hero h1{font-family:'Sora',sans-serif;font-weight:800;
+    font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.12;max-width:800px;margin:0 auto 1.5rem;}
+  .hero h1 span{background:linear-gradient(90deg,var(--gold),var(--blue),var(--teal));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero p{font-size:1.1rem;color:rgba(255,255,255,0.58);max-width:560px;margin:0 auto 2.5rem;line-height:1.75;}
+
+  .btn-hero{display:inline-block;font-family:'Sora',sans-serif;font-weight:700;
+    font-size:1.05rem;text-decoration:none;color:var(--navy);
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    padding:1rem 2.8rem;border-radius:100px;
+    box-shadow:0 8px 35px rgba(255,212,94,0.3);
+    transition:transform 0.2s,box-shadow 0.2s;}
+  .btn-hero:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 45px rgba(255,212,94,0.5);}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1.2rem;
+    max-width:920px;margin:4rem auto;padding:0 1.5rem;}
+  .stat-card{background:var(--card);border:1px solid rgba(255,255,255,0.07);
+    border-radius:18px;padding:1.8rem 1.5rem;text-align:center;transition:transform 0.2s;
+    position:relative;overflow:hidden;}
+  .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+  .stat-card:nth-child(1)::before{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+  .stat-card:nth-child(2)::before{background:linear-gradient(90deg,var(--blue),var(--blue2));}
+  .stat-card:nth-child(3)::before{background:linear-gradient(90deg,var(--teal),var(--blue));}
+  .stat-card:nth-child(4)::before{background:linear-gradient(90deg,var(--gold2),var(--teal));}
+  .stat-card:hover{transform:translateY(-4px);}
+  .stat-number{font-family:'Sora',sans-serif;font-weight:800;font-size:2.1rem;}
+  .stat-card:nth-child(1) .stat-number{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .stat-card:nth-child(2) .stat-number{background:linear-gradient(90deg,var(--blue),var(--blue2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .stat-card:nth-child(3) .stat-number{background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .stat-card:nth-child(4) .stat-number{background:linear-gradient(90deg,var(--gold2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .stat-label{margin-top:0.4rem;font-size:0.86rem;color:rgba(255,255,255,0.5);}
+
+  /* SECTION TITLE */
+  .section-title{text-align:center;padding:1rem 1.5rem 0;}
+  .section-title h2{font-family:'Sora',sans-serif;font-weight:800;
+    font-size:clamp(1.7rem,4vw,2.7rem);margin-bottom:0.6rem;}
+  .section-title p{color:rgba(255,255,255,0.5);font-size:1rem;max-width:480px;margin:0 auto;}
+  .divider{width:60px;height:4px;background:linear-gradient(90deg,var(--gold),var(--blue));
+    border-radius:4px;margin:1.2rem auto 2.5rem;}
+
+  /* DESCRIPTION */
+  .description{max-width:820px;margin:0 auto;padding:2.5rem 2.8rem;
+    background:var(--card);border:1px solid rgba(255,255,255,0.07);
+    border-radius:24px;position:relative;overflow:hidden;}
+  .description::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--gold2),var(--blue),var(--teal));}
+  .description h2{font-family:'Sora',sans-serif;font-weight:700;font-size:1.5rem;margin-bottom:1rem;}
+  .description p{color:rgba(255,255,255,0.66);line-height:1.8;font-size:1rem;}
+
+  /* SERVICES */
+  .services{max-width:1000px;margin:2rem auto 5rem;padding:0 1.5rem;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+  .service-card{background:var(--card);border:1px solid rgba(255,255,255,0.07);
+    border-radius:20px;padding:2rem 1.8rem;transition:transform 0.2s,border-color 0.2s;}
+  .service-card:hover{transform:translateY(-5px);border-color:rgba(255,212,94,0.2);}
+  .service-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
+    justify-content:center;font-size:1.5rem;margin-bottom:1.2rem;}
+  .ic1{background:rgba(255,212,94,0.1);} .ic2{background:rgba(61,127,255,0.12);}
+  .ic3{background:rgba(28,211,176,0.1);} .ic4{background:rgba(255,166,61,0.1);}
+  .ic5{background:rgba(61,127,255,0.1);} .ic6{background:rgba(28,211,176,0.1);}
+  .service-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:0.6rem;}
+  .service-card p{color:rgba(255,255,255,0.5);font-size:0.93rem;line-height:1.6;}
+
+  /* LOYALTY TIERS */
+  .tiers-section{max-width:1000px;margin:0 auto 5rem;padding:0 1.5rem;}
+  .tiers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;}
+  .tier{background:var(--card2);border:1px solid rgba(255,255,255,0.07);
+    border-radius:16px;padding:1.4rem 1rem;text-align:center;transition:transform 0.2s,border-color 0.2s;}
+  .tier:hover{transform:translateY(-4px);}
+  .tier-icon{font-size:1.8rem;margin-bottom:0.5rem;}
+  .tier-name{font-family:'Sora',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;}
+  .tier-rate{font-size:0.8rem;color:rgba(255,255,255,0.45);}
+  .tier-base .tier-name{color:rgba(255,255,255,0.6);}
+  .tier-silver .tier-name{color:#C0C8D6;}
+  .tier-gold .tier-name{color:var(--gold);}
+  .tier-platinum .tier-name{color:var(--teal);}
+
+  /* CTA */
+  .cta-bottom{text-align:center;padding:5rem 1.5rem 4rem;position:relative;overflow:hidden;}
+  .cta-bottom::before{content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(255,212,94,0.1) 0%,transparent 70%);}
+  .cta-bottom h2{font-family:'Sora',sans-serif;font-weight:800;
+    font-size:clamp(1.8rem,4vw,2.9rem);margin-bottom:1rem;}
+  .cta-bottom p{color:rgba(255,255,255,0.55);font-size:1rem;margin-bottom:2rem;}
+  .btn-cta-big{display:inline-block;font-family:'Sora',sans-serif;font-weight:700;
+    font-size:1.1rem;text-decoration:none;color:var(--navy);
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    padding:1.1rem 3rem;border-radius:100px;
+    box-shadow:0 8px 35px rgba(255,212,94,0.3);transition:transform 0.2s,box-shadow 0.2s;}
+  .btn-cta-big:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 45px rgba(255,212,94,0.5);}
+
+  /* RISK DISCLAIMER */
+  .risk-box{max-width:820px;margin:0 auto 3rem;padding:0 1.5rem;}
+  .risk-inner{background:rgba(255,166,61,0.06);border:1px solid rgba(255,166,61,0.25);
+    border-radius:16px;padding:1.2rem 1.5rem;display:flex;gap:0.9rem;align-items:flex-start;}
+  .risk-icon{font-size:1.3rem;flex-shrink:0;}
+  .risk-inner p{font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.6;}
+
+  footer{border-top:1px solid rgba(255,255,255,0.07);text-align:center;
+    padding:2rem 1.5rem;font-size:0.82rem;color:rgba(255,255,255,0.28);}
+  footer a{color:rgba(255,255,255,0.42);text-decoration:none;}
+  footer a:hover{color:var(--gold);}
+
+  @media(max-width:600px){nav{padding:1rem 1.2rem;}.btn-nav{font-size:0.8rem;padding:0.45rem 1rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Nexo ◆</div>
+  <div class="nav-right">
+    <div class="lang-selector" id="langSelector">
+      <button class="lang-btn" onclick="toggleLang()">
+        <span id="currentFlag">🇦🇷</span>
+        <span id="currentLangLabel">ES</span>
+        <span style="font-size:0.7rem;opacity:0.6">▾</span>
+      </button>
+      <div class="lang-dropdown">
+        <button class="lang-option active" onclick="setLang('es')" data-lang="es">🇦🇷 &nbsp;Español</button>
+        <button class="lang-option" onclick="setLang('en')" data-lang="en">🇺🇸 &nbsp;English</button>
+        <button class="lang-option" onclick="setLang('pt')" data-lang="pt">🇧🇷 &nbsp;Português</button>
+        <button class="lang-option" onclick="setLang('fr')" data-lang="fr">🇫🇷 &nbsp;Français</button>
+      </div>
+    </div>
+    <a href="https://nexo.com/ref/uwel8web4w?src=web-link" target="_blank" class="btn-nav" data-i18n="nav_btn">Crear cuenta →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge" data-i18n="badge">◆ Plataforma líder en finanzas cripto desde 2018</div>
+  <h1 data-i18n="hero_h1">Tu cripto trabajando<br>para <span>vos</span></h1>
+  <p data-i18n="hero_p">Generá intereses sobre tus criptomonedas, accedé a préstamos instantáneos sin vender tus activos y usá la Nexo Card para gastar tu cripto donde quieras.</p>
+  <a href="https://nexo.com/ref/uwel8web4w?src=web-link" target="_blank" class="btn-hero" data-i18n="hero_btn">Crear cuenta gratis →</a>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat-card">
+    <div class="stat-number">6M+</div>
+    <div class="stat-label" data-i18n="stat1">Usuarios globales</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">200+</div>
+    <div class="stat-label" data-i18n="stat2">Jurisdicciones</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">$150B+</div>
+    <div class="stat-label" data-i18n="stat3">Procesados desde 2018</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">2018</div>
+    <div class="stat-label" data-i18n="stat4">Pionera en préstamos cripto</div>
+  </div>
+</section>
+
+<!-- DESCRIPTION -->
+<div class="section-title">
+  <h2 data-i18n="desc_title">¿Qué es <span style="background:linear-gradient(90deg,var(--gold),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Nexo</span>?</h2>
+</div>
+<div class="divider"></div>
+<div class="description" style="margin-top:0;">
+  <h2 data-i18n="desc_h2">El ecosistema financiero cripto completo 💼</h2>
+  <p data-i18n="desc_p1">Nexo se lanzó en 2018 como plataforma de préstamos con criptomonedas y es considerada pionera en líneas de crédito respaldadas por criptoactivos. Hoy es un <strong>ecosistema financiero cripto completo</strong> que permite comprar, vender, operar y obtener préstamos usando tus criptomonedas como garantía, sin necesidad de venderlas.</p>
+  <br>
+  <p data-i18n="desc_p2">Con más de 6 millones de usuarios en más de 200 jurisdicciones, Nexo combina la seguridad de las finanzas reguladas con la flexibilidad de las criptomonedas. No exige pagos mínimos mensuales ni cobra comisiones por inactividad, y permite generar ingresos pasivos diarios sobre tus activos depositados.</p>
+</div>
+
+<!-- SERVICES TITLE -->
+<div class="section-title" style="margin-top:4rem;">
+  <h2 data-i18n="serv_title">Lo que podés <span style="color:var(--gold)">hacer</span></h2>
+  <p data-i18n="serv_sub">Un ecosistema completo para gestionar tu capital cripto.</p>
+</div>
+<div class="divider"></div>
+<div class="services">
+  <div class="service-card">
+    <div class="service-icon ic1">📈</div>
+    <h3 data-i18n="sv1_t">Interés diario</h3>
+    <p data-i18n="sv1_d">Generá ingresos pasivos depositando tus criptomonedas o stablecoins. Los intereses se pagan todos los días.</p>
+  </div>
+  <div class="service-card">
+    <div class="service-icon ic2">💳</div>
+    <h3 data-i18n="sv2_t">Préstamos instantáneos</h3>
+    <p data-i18n="sv2_d">Obtené liquidez en minutos usando tu cripto como garantía, sin venderla y sin chequeos crediticios tradicionales.</p>
+  </div>
+  <div class="service-card">
+    <div class="service-icon ic3">💎</div>
+    <h3 data-i18n="sv3_t">Nexo Card</h3>
+    <p data-i18n="sv3_d">La primera tarjeta de crédito respaldada directamente por criptomonedas. Gastá tu cripto sin liquidarla.</p>
+  </div>
+  <div class="service-card">
+    <div class="service-icon ic4">🔄</div>
+    <h3 data-i18n="sv4_t">Compra, venta y trading</h3>
+    <p data-i18n="sv4_d">Comprá, vendé e intercambiá criptomonedas directamente desde la plataforma con tarifas competitivas.</p>
+  </div>
+  <div class="service-card">
+    <div class="service-icon ic5">🖼️</div>
+    <h3 data-i18n="sv5_t">Préstamos con NFTs</h3>
+    <p data-i18n="sv5_d">Usá NFTs de colecciones premium como garantía para obtener liquidez instantánea en stablecoins o ETH.</p>
+  </div>
+  <div class="service-card">
+    <div class="service-icon ic6">🤝</div>
+    <h3 data-i18n="sv6_t">Servicio OTC dedicado</h3>
+    <p data-i18n="sv6_d">Gestor de cuenta personal para operaciones grandes, con asistencia personalizada en todo el proceso.</p>
+  </div>
+</div>
+
+<!-- LOYALTY TIERS -->
+<div class="section-title">
+  <h2 data-i18n="tier_title">Programa de <span style="color:var(--teal)">fidelidad</span></h2>
+  <p data-i18n="tier_sub">Cuanto más NEXO tengas, mejores beneficios obtenés.</p>
+</div>
+<div class="divider"></div>
+<div class="tiers-section" style="margin-top:0;">
+  <div class="tiers-grid">
+    <div class="tier tier-base">
+      <div class="tier-icon">🔹</div>
+      <div class="tier-name">Base</div>
+      <div class="tier-rate" data-i18n="t_base">Acceso estándar</div>
+    </div>
+    <div class="tier tier-silver">
+      <div class="tier-icon">⚪</div>
+      <div class="tier-name" data-i18n="t_silver_n">Silver</div>
+      <div class="tier-rate" data-i18n="t_silver">Tasas mejoradas</div>
+    </div>
+    <div class="tier tier-gold">
+      <div class="tier-icon">🟡</div>
+      <div class="tier-name" data-i18n="t_gold_n">Gold</div>
+      <div class="tier-rate" data-i18n="t_gold">Préstamos preferentes</div>
+    </div>
+    <div class="tier tier-platinum">
+      <div class="tier-icon">💠</div>
+      <div class="tier-name" data-i18n="t_plat_n">Platinum</div>
+      <div class="tier-rate" data-i18n="t_plat">Máximos beneficios</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-bottom">
+  <h2 data-i18n="cta_h2">Empezá a hacer crecer tu capital 🚀</h2>
+  <p data-i18n="cta_p">Creá tu cuenta gratis en minutos y descubrí todo lo que tu cripto puede hacer por vos.</p>
+  <a href="https://nexo.com/ref/uwel8web4w?src=web-link" target="_blank" class="btn-cta-big" data-i18n="cta_btn">◆ Crear cuenta en Nexo</a>
+</section>
+
+<!-- RISK DISCLAIMER -->
+<div class="risk-box">
+  <div class="risk-inner">
+    <div class="risk-icon">⚠️</div>
+    <p data-i18n="risk_text">Las criptomonedas son activos volátiles y conllevan riesgo de pérdida de capital. Esta página tiene fines informativos y promocionales, no constituye asesoramiento financiero ni de inversión. Investigá y evaluá tu situación antes de invertir.</p>
+  </div>
+</div>
+
+<footer>
+  <p data-i18n="footer_p">Este sitio contiene links de afiliado. Al registrarte a través de estos links podés apoyar este contenido sin costo adicional para vos.</p>
+  <br>
+  <a href="https://nexo.com/ref/uwel8web4w?src=web-link" target="_blank">nexo.com</a>
+</footer>
+
+<script>
+const T={
+  es:{flag:'🇦🇷',label:'ES',
+    nav_btn:'Crear cuenta →',
+    badge:'◆ Plataforma líder en finanzas cripto desde 2018',
+    hero_h1:'Tu cripto trabajando<br>para <span>vos</span>',
+    hero_p:'Generá intereses sobre tus criptomonedas, accedé a préstamos instantáneos sin vender tus activos y usá la Nexo Card para gastar tu cripto donde quieras.',
+    hero_btn:'Crear cuenta gratis →',
+    stat1:'Usuarios globales',stat2:'Jurisdicciones',stat3:'Procesados desde 2018',stat4:'Pionera en préstamos cripto',
+    desc_title:'¿Qué es <span style="background:linear-gradient(90deg,var(--gold),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Nexo</span>?',
+    desc_h2:'El ecosistema financiero cripto completo 💼',
+    desc_p1:'Nexo se lanzó en 2018 como plataforma de préstamos con criptomonedas y es considerada pionera en líneas de crédito respaldadas por criptoactivos. Hoy es un <strong>ecosistema financiero cripto completo</strong> que permite comprar, vender, operar y obtener préstamos usando tus criptomonedas como garantía, sin necesidad de venderlas.',
+    desc_p2:'Con más de 6 millones de usuarios en más de 200 jurisdicciones, Nexo combina la seguridad de las finanzas reguladas con la flexibilidad de las criptomonedas. No exige pagos mínimos mensuales ni cobra comisiones por inactividad, y permite generar ingresos pasivos diarios sobre tus activos depositados.',
+    serv_title:'Lo que podés <span style="color:var(--gold)">hacer</span>',serv_sub:'Un ecosistema completo para gestionar tu capital cripto.',
+    sv1_t:'Interés diario',sv1_d:'Generá ingresos pasivos depositando tus criptomonedas o stablecoins. Los intereses se pagan todos los días.',
+    sv2_t:'Préstamos instantáneos',sv2_d:'Obtené liquidez en minutos usando tu cripto como garantía, sin venderla y sin chequeos crediticios tradicionales.',
+    sv3_t:'Nexo Card',sv3_d:'La primera tarjeta de crédito respaldada directamente por criptomonedas. Gastá tu cripto sin liquidarla.',
+    sv4_t:'Compra, venta y trading',sv4_d:'Comprá, vendé e intercambiá criptomonedas directamente desde la plataforma con tarifas competitivas.',
+    sv5_t:'Préstamos con NFTs',sv5_d:'Usá NFTs de colecciones premium como garantía para obtener liquidez instantánea en stablecoins o ETH.',
+    sv6_t:'Servicio OTC dedicado',sv6_d:'Gestor de cuenta personal para operaciones grandes, con asistencia personalizada en todo el proceso.',
+    tier_title:'Programa de <span style="color:var(--teal)">fidelidad</span>',tier_sub:'Cuanto más NEXO tengas, mejores beneficios obtenés.',
+    t_base:'Acceso estándar',t_silver_n:'Silver',t_silver:'Tasas mejoradas',t_gold_n:'Gold',t_gold:'Préstamos preferentes',t_plat_n:'Platinum',t_plat:'Máximos beneficios',
+    cta_h2:'Empezá a hacer crecer tu capital 🚀',cta_p:'Creá tu cuenta gratis en minutos y descubrí todo lo que tu cripto puede hacer por vos.',
+    cta_btn:'◆ Crear cuenta en Nexo',
+    risk_text:'Las criptomonedas son activos volátiles y conllevan riesgo de pérdida de capital. Esta página tiene fines informativos y promocionales, no constituye asesoramiento financiero ni de inversión. Investigá y evaluá tu situación antes de invertir.',
+    footer_p:'Este sitio contiene links de afiliado. Al registrarte a través de estos links podés apoyar este contenido sin costo adicional para vos.'
+  },
+  en:{flag:'🇺🇸',label:'EN',
+    nav_btn:'Create account →',
+    badge:'◆ Leading crypto finance platform since 2018',
+    hero_h1:'Your crypto working<br>for <span>you</span>',
+    hero_p:'Earn interest on your crypto, access instant loans without selling your assets, and use the Nexo Card to spend your crypto anywhere.',
+    hero_btn:'Create free account →',
+    stat1:'Global users',stat2:'Jurisdictions',stat3:'Processed since 2018',stat4:'Crypto lending pioneer',
+    desc_title:'What is <span style="background:linear-gradient(90deg,var(--gold),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Nexo</span>?',
+    desc_h2:'The complete crypto financial ecosystem 💼',
+    desc_p1:'Nexo launched in 2018 as a crypto lending platform and is considered a pioneer in crypto-backed credit lines. Today it\'s a <strong>complete crypto financial ecosystem</strong> that lets you buy, sell, trade, and get loans using your crypto as collateral, without having to sell it.',
+    desc_p2:'With over 6 million users in 200+ jurisdictions, Nexo combines the security of regulated finance with the flexibility of crypto. There are no minimum monthly payments or inactivity fees, and you can earn daily passive income on your deposited assets.',
+    serv_title:'What you can <span style="color:var(--gold)">do</span>',serv_sub:'A complete ecosystem to manage your crypto capital.',
+    sv1_t:'Daily interest',sv1_d:'Earn passive income by depositing your crypto or stablecoins. Interest is paid out every day.',
+    sv2_t:'Instant loans',sv2_d:'Get liquidity in minutes using your crypto as collateral, without selling it and without traditional credit checks.',
+    sv3_t:'Nexo Card',sv3_d:'The first credit card directly backed by crypto. Spend your crypto without liquidating it.',
+    sv4_t:'Buy, sell, and trade',sv4_d:'Buy, sell, and exchange crypto directly from the platform with competitive fees.',
+    sv5_t:'NFT-backed loans',sv5_d:'Use premium NFT collections as collateral to get instant liquidity in stablecoins or ETH.',
+    sv6_t:'Dedicated OTC service',sv6_d:'A personal account manager for large transactions, with personalized assistance throughout.',
+    tier_title:'Loyalty <span style="color:var(--teal)">program</span>',tier_sub:'The more NEXO you hold, the better the benefits.',
+    t_base:'Standard access',t_silver_n:'Silver',t_silver:'Improved rates',t_gold_n:'Gold',t_gold:'Preferential loans',t_plat_n:'Platinum',t_plat:'Maximum benefits',
+    cta_h2:'Start growing your capital 🚀',cta_p:'Create your free account in minutes and discover everything your crypto can do for you.',
+    cta_btn:'◆ Create Nexo account',
+    risk_text:'Cryptocurrencies are volatile assets and carry the risk of capital loss. This page is for informational and promotional purposes only and does not constitute financial or investment advice. Do your own research before investing.',
+    footer_p:'This site contains affiliate links. By signing up through these links you can support this content at no extra cost to you.'
+  },
+  pt:{flag:'🇧🇷',label:'PT',
+    nav_btn:'Criar conta →',
+    badge:'◆ Plataforma líder em finanças cripto desde 2018',
+    hero_h1:'Sua cripto trabalhando<br>para <span>você</span>',
+    hero_p:'Gere juros sobre suas criptomoedas, acesse empréstimos instantâneos sem vender seus ativos e use o Nexo Card para gastar sua cripto onde quiser.',
+    hero_btn:'Criar conta grátis →',
+    stat1:'Usuários globais',stat2:'Jurisdições',stat3:'Processados desde 2018',stat4:'Pioneira em empréstimos cripto',
+    desc_title:'O que é <span style="background:linear-gradient(90deg,var(--gold),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Nexo</span>?',
+    desc_h2:'O ecossistema financeiro cripto completo 💼',
+    desc_p1:'A Nexo foi lançada em 2018 como plataforma de empréstimos com criptomoedas e é considerada pioneira em linhas de crédito apoiadas por criptoativos. Hoje é um <strong>ecossistema financeiro cripto completo</strong> que permite comprar, vender, operar e obter empréstimos usando suas criptomoedas como garantia, sem precisar vendê-las.',
+    desc_p2:'Com mais de 6 milhões de usuários em mais de 200 jurisdições, a Nexo combina a segurança das finanças reguladas com a flexibilidade das criptomoedas. Não exige pagamentos mínimos mensais nem cobra taxas de inatividade, e permite gerar renda passiva diária sobre seus ativos depositados.',
+    serv_title:'O que você pode <span style="color:var(--gold)">fazer</span>',serv_sub:'Um ecossistema completo para gerenciar seu capital cripto.',
+    sv1_t:'Juros diários',sv1_d:'Gere renda passiva depositando suas criptomoedas ou stablecoins. Os juros são pagos todos os dias.',
+    sv2_t:'Empréstimos instantâneos',sv2_d:'Obtenha liquidez em minutos usando sua cripto como garantia, sem vendê-la e sem verificações de crédito tradicionais.',
+    sv3_t:'Nexo Card',sv3_d:'O primeiro cartão de crédito apoiado diretamente por criptomoedas. Gaste sua cripto sem liquidá-la.',
+    sv4_t:'Compra, venda e trading',sv4_d:'Compre, venda e troque criptomoedas diretamente na plataforma com taxas competitivas.',
+    sv5_t:'Empréstimos com NFTs',sv5_d:'Use NFTs de coleções premium como garantia para obter liquidez instantânea em stablecoins ou ETH.',
+    sv6_t:'Serviço OTC dedicado',sv6_d:'Gerente de conta pessoal para grandes operações, com assistência personalizada durante todo o processo.',
+    tier_title:'Programa de <span style="color:var(--teal)">fidelidade</span>',tier_sub:'Quanto mais NEXO você tiver, melhores benefícios você obtém.',
+    t_base:'Acesso padrão',t_silver_n:'Silver',t_silver:'Taxas melhoradas',t_gold_n:'Gold',t_gold:'Empréstimos preferenciais',t_plat_n:'Platinum',t_plat:'Benefícios máximos',
+    cta_h2:'Comece a fazer seu capital crescer 🚀',cta_p:'Crie sua conta grátis em minutos e descubra tudo o que sua cripto pode fazer por você.',
+    cta_btn:'◆ Criar conta na Nexo',
+    risk_text:'Criptomoedas são ativos voláteis e envolvem risco de perda de capital. Esta página tem fins informativos e promocionais, e não constitui aconselhamento financeiro ou de investimento. Pesquise e avalie sua situação antes de investir.',
+    footer_p:'Este site contém links de afiliado. Ao se cadastrar através desses links você pode apoiar este conteúdo sem custo adicional.'
+  },
+  fr:{flag:'🇫🇷',label:'FR',
+    nav_btn:'Créer un compte →',
+    badge:'◆ Plateforme leader en finance crypto depuis 2018',
+    hero_h1:'Votre crypto travaille<br>pour <span>vous</span>',
+    hero_p:'Générez des intérêts sur vos cryptomonnaies, accédez à des prêts instantanés sans vendre vos actifs et utilisez la Nexo Card pour dépenser votre crypto où vous voulez.',
+    hero_btn:'Créer un compte gratuit →',
+    stat1:'Utilisateurs mondiaux',stat2:'Juridictions',stat3:'Traités depuis 2018',stat4:'Pionnière du prêt crypto',
+    desc_title:'Qu\'est-ce que <span style="background:linear-gradient(90deg,var(--gold),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Nexo</span>?',
+    desc_h2:'L\'écosystème financier crypto complet 💼',
+    desc_p1:'Nexo a été lancée en 2018 comme plateforme de prêt en cryptomonnaies et est considérée comme pionnière des lignes de crédit adossées aux crypto-actifs. Aujourd\'hui, c\'est un <strong>écosystème financier crypto complet</strong> qui permet d\'acheter, vendre, trader et obtenir des prêts en utilisant votre crypto comme garantie, sans avoir à la vendre.',
+    desc_p2:'Avec plus de 6 millions d\'utilisateurs dans plus de 200 juridictions, Nexo combine la sécurité de la finance réglementée avec la flexibilité de la crypto. Aucun paiement mensuel minimum ni frais d\'inactivité ne sont exigés, et vous pouvez générer un revenu passif quotidien sur vos actifs déposés.',
+    serv_title:'Ce que vous pouvez <span style="color:var(--gold)">faire</span>',serv_sub:'Un écosystème complet pour gérer votre capital crypto.',
+    sv1_t:'Intérêts quotidiens',sv1_d:'Générez un revenu passif en déposant vos cryptos ou stablecoins. Les intérêts sont payés tous les jours.',
+    sv2_t:'Prêts instantanés',sv2_d:'Obtenez des liquidités en quelques minutes en utilisant votre crypto comme garantie, sans la vendre et sans vérifications de crédit traditionnelles.',
+    sv3_t:'Nexo Card',sv3_d:'La première carte de crédit directement adossée à la crypto. Dépensez votre crypto sans la liquider.',
+    sv4_t:'Achat, vente et trading',sv4_d:'Achetez, vendez et échangez des cryptos directement depuis la plateforme avec des frais compétitifs.',
+    sv5_t:'Prêts adossés aux NFT',sv5_d:'Utilisez des collections NFT premium comme garantie pour obtenir une liquidité instantanée en stablecoins ou ETH.',
+    sv6_t:'Service OTC dédié',sv6_d:'Un gestionnaire de compte personnel pour les grandes opérations, avec assistance personnalisée tout au long du processus.',
+    tier_title:'Programme de <span style="color:var(--teal)">fidélité</span>',tier_sub:'Plus vous détenez de NEXO, meilleurs sont les avantages.',
+    t_base:'Accès standard',t_silver_n:'Silver',t_silver:'Taux améliorés',t_gold_n:'Gold',t_gold:'Prêts préférentiels',t_plat_n:'Platinum',t_plat:'Avantages maximum',
+    cta_h2:'Commencez à faire fructifier votre capital 🚀',cta_p:'Créez votre compte gratuit en quelques minutes et découvrez tout ce que votre crypto peut faire pour vous.',
+    cta_btn:'◆ Créer un compte Nexo',
+    risk_text:'Les cryptomonnaies sont des actifs volatils et comportent un risque de perte de capital. Cette page est à but informatif et promotionnel uniquement, et ne constitue pas un conseil financier ou d\'investissement. Faites vos propres recherches avant d\'investir.',
+    footer_p:'Ce site contient des liens d\'affiliation. En vous inscrivant via ces liens, vous pouvez soutenir ce contenu sans frais supplémentaires.'
+  }
+};
+
+let cur='es';
+function toggleLang(){document.getElementById('langSelector').classList.toggle('open');}
+document.addEventListener('click',e=>{const s=document.getElementById('langSelector');if(!s.contains(e.target))s.classList.remove('open');});
+function setLang(lang){
+  cur=lang;const t=T[lang];
+  document.getElementById('currentFlag').textContent=t.flag;
+  document.getElementById('currentLangLabel').textContent=t.label;
+  document.querySelectorAll('.lang-option').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k]!==undefined)el.innerHTML=t[k];});
+  document.documentElement.lang=lang;
+  document.getElementById('langSelector').classList.remove('open');
+}
+</script>
+</body>
+</html>
